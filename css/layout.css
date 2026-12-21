@@ -1,0 +1,558 @@
+/* ==========================================================================
+   LAYOUT — Persistent Chrome, Chapter Frames, Grids, Floating Rail
+   ========================================================================== */
+
+main {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.shell {
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Persistent Top Chrome (minimal, NOT a horizontal navbar) */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-chrome);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem var(--gutter);
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.identity-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.48rem 0.85rem;
+  border: 1px solid var(--rule-mid);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.identity-mark:hover {
+  border-color: var(--accent-signal);
+}
+
+.identity-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-signal);
+  box-shadow: 0 0 10px var(--accent-signal);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Scroll Progress Hairline at Top Edge */
+.scroll-hairline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: calc(var(--z-chrome) + 2);
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-hairline-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent-telemetry), var(--accent-signal));
+}
+
+/* Floating Vertical Chapter Rail (Desktop right edge) */
+.chapter-rail {
+  position: fixed;
+  right: clamp(0.85rem, 1.8vw, 1.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-rail);
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+@media (min-width: 1120px) {
+  .chapter-rail {
+    display: flex;
+  }
+}
+
+.rail-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.28rem 0;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.rail-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.rail-item:hover .rail-label,
+.rail-item:focus-visible .rail-label,
+.rail-item.is-active .rail-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rail-tick {
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: var(--rule-strong);
+  transition: width var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+
+.rail-item.is-active {
+  color: var(--ink-primary);
+}
+
+.rail-item.is-active .rail-tick {
+  width: 28px;
+  height: 2px;
+  background: var(--accent-signal);
+}
+
+.rail-item:hover .rail-tick {
+  width: 22px;
+  background: var(--ink-primary);
+}
+
+/* Chapter Common Structure */
+.chapter {
+  position: relative;
+  padding-block: var(--section-py);
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.chapter-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+@media (min-width: 900px) {
+  .chapter-head {
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+    gap: 1.5rem;
+  }
+
+  .chapter-meta {
+    grid-column: 1 / 4;
+  }
+
+  .chapter-title-wrap {
+    grid-column: 4 / 10;
+  }
+
+  .chapter-summary {
+    grid-column: 10 / 13;
+    justify-self: end;
+  }
+}
+
+.chapter-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--accent-signal);
+  margin-bottom: 0.45rem;
+}
+
+.chapter-title {
+  font-size: var(--fs-chapter);
+  line-height: 0.96;
+}
+
+.chapter-summary {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 34ch;
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 00 — THE ENTRY
+   -------------------------------------------------------------------------- */
+.entry {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(5.5rem, 11vh, 8rem);
+  padding-bottom: clamp(1.75rem, 4vh, 3rem);
+  border-top: 0;
+  overflow: clip;
+}
+
+#entry-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.entry-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.6rem, 3.5vh, 2.8rem);
+}
+
+.entry-telemetry-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  color: var(--ink-muted);
+}
+
+.entry-hero-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 18;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.entry-name-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.entry-name-line > span {
+  display: inline-block;
+}
+
+.entry-name-indent {
+  padding-left: clamp(0.6rem, 11vw, 10rem);
+}
+
+.entry-footer-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: end;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+@media (min-width: 820px) {
+  .entry-footer-row {
+    grid-template-columns: 1.35fr auto 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.entry-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  max-width: 44ch;
+}
+
+.entry-lead strong {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.entry-meta-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 820px) {
+  .entry-meta-right {
+    text-align: right;
+    align-items: flex-end;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 01 — THE PERSON
+   -------------------------------------------------------------------------- */
+.person-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 960px) {
+  .person-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .person-aside {
+    grid-column: 1 / 5;
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  .person-body {
+    grid-column: 6 / 13;
+  }
+}
+
+.person-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.75vw, 2.35rem);
+  font-weight: 300;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin-bottom: 2rem;
+}
+
+.person-prose {
+  display: grid;
+  gap: 1.15rem;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+  margin-bottom: 2.8rem;
+}
+
+.pillars-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule-mid);
+}
+
+@media (min-width: 680px) {
+  .pillars-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 02 — RESEARCH LAB (Plates)
+   -------------------------------------------------------------------------- */
+.research-stack {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.plate {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule-mid);
+}
+
+@media (min-width: 1020px) {
+  .plate {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .plate-info {
+    grid-column: 1 / 6;
+  }
+
+  .plate-lab {
+    grid-column: 6 / 13;
+  }
+
+  .plate.plate-reverse .plate-info {
+    grid-column: 8 / 13;
+    order: 2;
+  }
+
+  .plate.plate-reverse .plate-lab {
+    grid-column: 1 / 8;
+    order: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 03 — THE BUILDS
+   -------------------------------------------------------------------------- */
+.builds-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+}
+
+@media (min-width: 1020px) {
+  .builds-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .build-neuraldoc {
+    grid-column: 1 / 8;
+  }
+
+  .build-stroke {
+    grid-column: 8 / 13;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 04 — TECHNICAL ATLAS
+   -------------------------------------------------------------------------- */
+.atlas-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1020px) {
+  .atlas-layout {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  .atlas-stage {
+    grid-column: 1 / 9;
+  }
+
+  .atlas-inspector {
+    grid-column: 9 / 13;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 05 — THE JOURNEY
+   -------------------------------------------------------------------------- */
+.journey-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 960px) {
+  .journey-split {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3rem;
+  }
+
+  .journey-timeline-col {
+    grid-column: 1 / 8;
+  }
+
+  .journey-edu-col {
+    grid-column: 8 / 13;
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHAPTER 06 — TRANSMISSION
+   -------------------------------------------------------------------------- */
+.transmission {
+  padding-bottom: 3rem;
+}
+
+.transmission-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 900px) {
+  .transmission-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2.5rem;
+    align-items: end;
+  }
+
+  .transmission-hero {
+    grid-column: 1 / 8;
+  }
+
+  .transmission-channels {
+    grid-column: 8 / 13;
+  }
+}
+
+/* Mobile Floating Index Trigger */
+.mobile-index-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: var(--z-rail);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-surface-2);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+@media (min-width: 1120px) {
+  .mobile-index-fab {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-controls .btn-index-desktop {
+    display: none;
+  }
+}

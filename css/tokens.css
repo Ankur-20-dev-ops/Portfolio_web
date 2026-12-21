@@ -1,0 +1,123 @@
+/* ==========================================================================
+   TOKENS — Obsidian Observatory (Dark) × Archival Atlas (Light)
+   Independently crafted dual themes; never simple color inversion.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Georgia', serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Consolas', monospace;
+
+  /* Fluid Type Scale */
+  --fs-hero: clamp(3.4rem, 11.4vw, 11rem);
+  --fs-chapter: clamp(2.3rem, 5.6vw, 5.2rem);
+  --fs-dossier: clamp(1.95rem, 4.2vw, 3.6rem);
+  --fs-h3: clamp(1.35rem, 2.2vw, 2rem);
+  --fs-lead: clamp(1.08rem, 1.65vw, 1.38rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.9rem;
+  --fs-mono: clamp(0.7rem, 0.78vw, 0.76rem);
+
+  /* Layout & Spacing */
+  --container-max: 1440px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-py: clamp(4.5rem, 10vw, 9rem);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-slow: 720ms;
+
+  /* Layers */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-chrome: 40;
+  --z-rail: 45;
+  --z-dossier: 80;
+  --z-palette: 100;
+  --z-toast: 120;
+  --z-cursor: 140;
+}
+
+/* --------------------------------------------------------------------------
+   DARK THEME — Obsidian Observatory
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-void: #0B0D10;
+  --bg-surface: #12161B;
+  --bg-surface-2: #181D24;
+  --bg-glass: rgba(11, 13, 16, 0.78);
+  --bg-scrim: rgba(7, 8, 11, 0.86);
+
+  --ink-primary: #F1EFEA;
+  --ink-secondary: #B1BAC4;
+  --ink-muted: #828F9C;
+  --ink-inverse: #0B0D10;
+
+  --accent-signal: #FF5A1F;
+  --accent-signal-soft: rgba(255, 90, 31, 0.14);
+  --accent-telemetry: #48A8B8;
+  --accent-telemetry-soft: rgba(72, 168, 184, 0.14);
+  --accent-ok: #4BB88A;
+  --accent-warn: #E8A642;
+
+  --rule-subtle: rgba(241, 239, 234, 0.095);
+  --rule-mid: rgba(241, 239, 234, 0.16);
+  --rule-strong: rgba(241, 239, 234, 0.30);
+
+  --grid-line: rgba(241, 239, 234, 0.042);
+  --grain-opacity: 0.042;
+  --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.52);
+  --sim-water: rgba(72, 168, 184, 0.42);
+  --sim-water-strong: rgba(72, 168, 184, 0.72);
+  --sim-hazard: rgba(255, 90, 31, 0.62);
+  --sim-cloud: rgba(241, 239, 234, 0.22);
+  --sim-land: #151A21;
+  --sim-road: rgba(241, 239, 234, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT THEME — Archival Atlas
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-void: #F3EFE6;
+  --bg-surface: #EAE4D7;
+  --bg-surface-2: #FBF9F4;
+  --bg-glass: rgba(243, 239, 230, 0.84);
+  --bg-scrim: rgba(18, 19, 22, 0.48);
+
+  --ink-primary: #121316;
+  --ink-secondary: #3A414A;
+  --ink-muted: #58616B;
+  --ink-inverse: #FBF9F4;
+
+  --accent-signal: #C83B0A;
+  --accent-signal-soft: rgba(200, 59, 10, 0.10);
+  --accent-telemetry: #1B6673;
+  --accent-telemetry-soft: rgba(27, 102, 115, 0.11);
+  --accent-ok: #1D7552;
+  --accent-warn: #9A640D;
+
+  --rule-subtle: rgba(18, 19, 22, 0.105);
+  --rule-mid: rgba(18, 19, 22, 0.18);
+  --rule-strong: rgba(18, 19, 22, 0.34);
+
+  --grid-line: rgba(18, 19, 22, 0.048);
+  --grain-opacity: 0.032;
+  --shadow-elevated: 0 24px 60px rgba(18, 19, 22, 0.16);
+  --sim-water: rgba(27, 102, 115, 0.26);
+  --sim-water-strong: rgba(27, 102, 115, 0.56);
+  --sim-hazard: rgba(200, 59, 10, 0.56);
+  --sim-cloud: rgba(18, 19, 22, 0.14);
+  --sim-land: #E3DCCE;
+  --sim-road: rgba(18, 19, 22, 0.26);
+}

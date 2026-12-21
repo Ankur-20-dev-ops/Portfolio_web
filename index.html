@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ankur Kumar — Experimental interactive portfolio, AI/ML research lab, and engineer's atlas. Exploring geospatial flood intelligence, adaptive vector search, and grounded LLM systems." />
+  <title>Ankur Kumar — Neural Observatory × Engineer's Atlas</title>
+
+  <!-- Anti-flash theme initialization -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ak-atlas-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Typography: Fraunces (Display), Instrument Sans (UI/Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,300..700;1,9..144,0..100,300..600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/apple.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Persistent subtle atmosphere layers (chromatic light field for optical glass refraction) -->
+  <div class="atmosphere-orbs" aria-hidden="true">
+    <div class="orb-layer" id="orb-layer">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+  </div>
+  <div class="atmosphere-grid" aria-hidden="true"></div>
+  <div class="atmosphere-grain" aria-hidden="true"></div>
+
+  <!-- Hidden SVG optical lens refraction filter (Chromium-gated in js/glass.js) -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-lens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top scroll progress hairline -->
+  <div class="scroll-hairline" aria-hidden="true">
+    <span class="scroll-hairline-fill" id="scroll-progress-fill"></span>
+  </div>
+
+  <!-- Minimal Persistent Top Chrome (Not a traditional navbar) -->
+  <header class="topbar" aria-label="Observatory controls">
+    <a href="#entry" class="identity-mark magnetic" data-cursor="TOP">
+      <span class="identity-dot" aria-hidden="true"></span>
+      <span class="mono" id="chrome-chapter-label">AK // CH.00</span>
+    </a>
+
+    <div class="topbar-controls">
+      <button type="button" class="ctrl-pill magnetic" id="theme-toggle" aria-label="Switch color theme" data-cursor="THEME">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span class="mono" id="theme-label">DARK · OBS</span>
+      </button>
+      <button type="button" class="ctrl-pill btn-index-desktop magnetic" id="palette-open" aria-label="Open command index" data-cursor="INDEX">
+        <span class="mono">Index</span>
+        <kbd id="palette-kbd">Ctrl K</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Vertical Chapter Rail (Desktop) -->
+  <nav class="chapter-rail" aria-label="Chapter index" id="chapter-rail"></nav>
+
+  <!-- Mobile Floating Index Button -->
+  <button type="button" class="mobile-index-fab mono" id="mobile-index-open" aria-label="Open chapter and project index">
+    <span>Index</span>
+    <span aria-hidden="true">⌘</span>
+  </button>
+
+  <main id="main">
+    <!-- ==================================================================
+         CHAPTER 00 — THE ENTRY
+         ================================================================== -->
+    <section class="chapter entry" id="entry" data-chapter="00" aria-label="Chapter 00: The Entry">
+      <canvas id="entry-canvas" aria-hidden="true"></canvas>
+
+      <div class="shell entry-inner">
+        <div class="entry-telemetry-top hero-stagger-1">
+          <span class="mono">OBS-01 · Neural Observatory × Engineer’s Atlas</span>
+          <span class="mono" id="live-clock">IST --:--:--</span>
+        </div>
+
+        <h1 class="entry-hero-name" aria-label="Ankur Kumar">
+          <span class="entry-name-line"><span>Ankur</span></span>
+          <span class="entry-name-line entry-name-indent"><span><em class="atlas-em">K</em>umar</span></span>
+        </h1>
+
+        <div class="entry-footer-row hero-stagger-2">
+          <p class="entry-lead">
+            Engineering student at <strong>VIT Vellore</strong> exploring
+            <strong>geospatial flood intelligence</strong>,
+            <strong>adaptive vector search</strong>, and
+            <strong>grounded language systems</strong> — built as an interactive publication, not a static résumé.
+          </p>
+
+          <div>
+            <a href="#person" class="btn-reticle magnetic" data-cursor="ENTER">
+              <span>Enter Atlas</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="entry-meta-right">
+            <span class="mono">B.Tech ECE &amp; CS · Class of 2028</span>
+            <span class="mono">CGPA 9.15 / 10 · Building in Public</span>
+            <span class="hero-scroll-cue"><span class="cue-line" aria-hidden="true"></span><span>Scroll to explore</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 01 — THE PERSON
+         ================================================================== -->
+    <section class="chapter" id="person" data-chapter="01" aria-labelledby="person-heading">
+      <div class="shell">
+        <header class="chapter-head reveal">
+          <div class="chapter-meta">
+            <span class="chapter-code mono">CH.01 // Identity</span>
+          </div>
+          <div class="chapter-title-wrap">
+            <h2 class="chapter-title" id="person-heading">The <em class="atlas-em">Person</em></h2>
+          </div>
+          <p class="chapter-summary">How curiosity bridges mathematics, systems engineering, and honest AI research.</p>
+        </header>
+
+        <div class="person-grid">
+          <aside class="person-aside reveal">
+            <div class="instrument-panel coord-card">
+              <div class="mono" style="color: var(--accent-signal); margin-bottom: 0.25rem;">
+                Field Sheet · Verified Profile
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">Institution</span>
+                <span class="coord-v">VIT Vellore</span>
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">Program</span>
+                <span class="coord-v">B.Tech · Electrical &amp; CS</span>
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">CGPA</span>
+                <span class="coord-v mono-plain"><strong>9.15</strong> / 10</span>
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">Graduation</span>
+                <span class="coord-v mono-plain">July 2028 (exp.)</span>
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">Class XII / X</span>
+                <span class="coord-v mono-plain">90% / 96%</span>
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">Next Program</span>
+                <span class="coord-v">India Space Lab · Jan 2027</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="person-body reveal reveal-delay-1">
+            <p class="person-statement">
+              I’m drawn to problems where <em class="atlas-em">models meet messy reality</em> — cloudy satellite passes, drifting database filters, ungrounded language outputs, and multi-language codebases.
+            </p>
+
+            <div class="person-prose">
+              <p>
+                As an Electrical &amp; Computer Science Engineering student at Vellore Institute of Technology, I spend my time learning how intelligent systems actually behave under constraints — not just how clean they look in a tutorial notebook.
+              </p>
+              <p>
+                My interests span Artificial Intelligence, Machine Learning, Deep Learning, Large Language Models, Retrieval-Augmented Generation, Vector Databases, Data Engineering, MLOps, and core software engineering. Across every project here, completed results, work in progress, and future hypotheses are separated deliberately.
+              </p>
+            </div>
+
+            <div class="pillars-row">
+              <div class="pillar-item">
+                <div class="pillar-num mono">01 / Epistemic Rigor</div>
+                <h3 class="pillar-title">Measure first.</h3>
+                <p class="pillar-desc">Targets are labeled as targets. Planned stacks stay labeled as planned. No fabricated metrics or borrowed affiliations.</p>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-num mono">02 / Systems Thinking</div>
+                <h3 class="pillar-title">Beyond the demo.</h3>
+                <p class="pillar-desc">A flood mask isn’t a route; an embedding isn’t a query plan; an LLM answer isn’t grounded until verified against evidence.</p>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-num mono">03 / Honest Uncertainty</div>
+                <h3 class="pillar-title">Surface the gaps.</h3>
+                <p class="pillar-desc">Freshness decay, sensor disagreement, and local test limitations belong inside the interface, not hidden in footnotes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pinned Word-by-Word Scroll Reveal Manifesto -->
+        <div class="manifesto-track" id="manifesto-track" aria-label="Engineering philosophy">
+          <div class="manifesto-sticky">
+            <span class="manifesto-kicker mono">Field Note · Approach</span>
+            <p class="manifesto-scrub" id="manifesto-scrub" data-text="Models are easy in notebooks. Things get interesting in messy reality. So I measure first, surface uncertainty, and verify before claiming."></p>
+            <div class="manifesto-progress-bar" aria-hidden="true">
+              <span class="manifesto-progress-fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apple-Style Verified Bento Highlights Strip -->
+        <div class="bento-strip reveal" aria-label="Verified profile highlights">
+          <div class="bento-card spotlight-surface" data-tilt-card>
+            <div class="bento-k mono">VIT Vellore</div>
+            <div class="bento-v is-signal" data-count-to="9.15" data-decimals="2">9.15</div>
+            <p class="bento-sub">B.Tech ECE &amp; CS CGPA (out of 10) · exp. Jul 2028</p>
+          </div>
+          <div class="bento-card spotlight-surface" data-tilt-card>
+            <div class="bento-k mono">Stroke Risk ML</div>
+            <div class="bento-v is-telemetry" data-count-to="87" data-decimals="0" data-suffix="%+">87%+</div>
+            <p class="bento-sub">Verified experimental ROC-AUC (non-clinical study)</p>
+          </div>
+          <div class="bento-card spotlight-surface" data-tilt-card>
+            <div class="bento-k mono">Next Program</div>
+            <div class="bento-v">Jan ’27</div>
+            <p class="bento-sub">India Space Lab (Accepted)</p>
+          </div>
+          <div class="bento-card spotlight-surface" data-tilt-card>
+            <div class="bento-k mono">Research &amp; OSS</div>
+            <div class="bento-v">02 / 02</div>
+            <p class="bento-sub">Active research tracks · daVinci issues (#379, #436)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 02 — THE RESEARCH LAB
+         ================================================================== -->
+    <section class="chapter" id="research" data-chapter="02" aria-labelledby="research-heading">
+      <div class="shell">
+        <header class="chapter-head reveal">
+          <div class="chapter-meta">
+            <span class="chapter-code mono">CH.02 // Investigations</span>
+          </div>
+          <div class="chapter-title-wrap">
+            <h2 class="chapter-title" id="research-heading">The Research <em class="atlas-em">Lab</em></h2>
+          </div>
+          <p class="chapter-summary">Two active, problem-first research plates — each paired with an interactive conceptual simulator.</p>
+        </header>
+
+        <div class="research-stack">
+          <!-- PLATE R-01 — FLOOD INTELLIGENCE -->
+          <article class="plate reveal" id="plate-flood">
+            <div class="plate-info">
+              <div class="plate-kicker-row">
+                <span class="plate-index mono">PLATE R-01</span>
+                <span class="status-tag is-signal">Phase 1 · In Development</span>
+                <span class="status-tag">Independent Project</span>
+              </div>
+              <h3 class="plate-title">Multi-Temporal Multi-Sensor Flood Intelligence</h3>
+              <p class="plate-subtitle">Risk-aware emergency accessibility assessment — target prototype April 2027</p>
+              <p class="plate-desc">
+                Moves beyond binary flood masks by linking Sentinel-1 SAR and Sentinel-2 optical observations across time to asset exposure, uncertainty/freshness tracking, and hazard-penalized candidate routing.
+              </p>
+
+              <div class="equation-box" aria-label="Conceptual edge cost equation: C of e equals L of e plus lambda times H of e">
+                <span>C(e) = L(e) + <strong style="color:var(--accent-signal);">λ</strong> · H(e)</span>
+              </div>
+
+              <div class="tag-cloud" aria-label="Planned technology stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">PyTorch · Planned</span>
+                <span class="tech-tag">Rasterio / GDAL</span>
+                <span class="tech-tag">GeoPandas</span>
+                <span class="tech-tag">NetworkX</span>
+                <span class="tech-tag">FastAPI · Planned</span>
+                <span class="tech-tag">PostGIS · Planned</span>
+              </div>
+
+              <p class="plate-boundary">
+                Independent research project — not commissioned, endorsed, or conducted by ISRO or DRDO. Candidate routes are decision-support estimates requiring local field verification.
+              </p>
+
+              <button type="button" class="btn-ghost" data-open-dossier="flood-intelligence" data-cursor="OPEN">
+                <span>Open Full Research Dossier</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="plate-lab scrub-tilt-wrap">
+              <div class="instrument-panel spotlight-surface scrub-tilt">
+              <div class="lab-header">
+                <span class="mono" style="color: var(--ink-primary);">Interactive Pipeline · Live Dijkstra Solver</span>
+                <button type="button" class="sim-play-btn" id="flood-play-btn" aria-pressed="false" data-cursor="PLAY">▶ Play λ Sweep</button>
+              </div>
+
+              <div class="layer-toggles" role="group" aria-label="Toggle flood intelligence layers">
+                <button type="button" class="layer-btn" data-flood-layer="sar" aria-pressed="true">SAR</button>
+                <button type="button" class="layer-btn" data-flood-layer="optical" aria-pressed="false">Optical + Cloud</button>
+                <button type="button" class="layer-btn" data-flood-layer="temporal" aria-pressed="true">Temporal Δ</button>
+                <button type="button" class="layer-btn" data-flood-layer="exposure" aria-pressed="true">Exposure</button>
+                <button type="button" class="layer-btn is-route" data-flood-layer="route" aria-pressed="true">Route</button>
+              </div>
+
+              <div class="sim-hover-bar">
+                <span id="flood-hover-info">Hover any grid cell to inspect hazard &amp; temporal state</span>
+                <span class="lab-disclaimer">Illustrative Grid</span>
+              </div>
+
+              <div class="sim-canvas-wrap">
+                <canvas id="flood-canvas" aria-label="Interactive conceptual flood grid demonstrating SAR, optical cloud occlusion, temporal change, asset exposure, and Dijkstra hazard-aware routing"></canvas>
+              </div>
+
+              <div class="sim-controls-row">
+                <div>
+                  <label for="flood-lambda" class="slider-label mono">
+                    <span>Hazard Penalty λ</span>
+                    <span id="flood-lambda-val">3.0</span>
+                  </label>
+                  <input type="range" id="flood-lambda" class="atlas-slider" min="0" max="10" step="0.5" value="3" data-cursor="DRAG" />
+                </div>
+                <div class="sim-readout">
+                  <div class="readout-cell">
+                    <span class="readout-k">Path Length</span>
+                    <span class="readout-v is-telemetry" id="flood-dist-val">-- steps</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-k">Hazard Overlap</span>
+                    <span class="readout-v is-signal" id="flood-haz-val">--%</span>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PLATE R-02 — VECTOR DB QUERY OPTIMIZATION -->
+          <article class="plate plate-reverse reveal" id="plate-vectordb">
+            <div class="plate-info">
+              <div class="plate-kicker-row">
+                <span class="plate-index mono">PLATE R-02</span>
+                <span class="status-tag is-telemetry">College Research · In Progress</span>
+              </div>
+              <h3 class="plate-title">Drift-Aware Adaptive Query Optimization</h3>
+              <p class="plate-subtitle">“When Filters Change but Vectors Don’t” — faculty-guided investigation</p>
+              <p class="plate-desc">
+                Examines whether metadata redistribution can degrade filtered Approximate Nearest Neighbour (ANN) search even when vector embeddings and global filter selectivity stay fixed — and whether local statistics refresh helps without rebuilding the index.
+              </p>
+
+              <div class="tag-cloud" aria-label="Confirmed experimental stack">
+                <span class="tech-tag">Qdrant</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">NumPy</span>
+                <span class="tech-tag">FAISS</span>
+                <span class="tech-tag">Scikit-learn</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Docker</span>
+              </div>
+
+              <p class="plate-boundary">
+                No experimental results are claimed yet. Planned targets (≥95% Recall@10; exploring ~15–30% lower P95 latency) remain hypotheses awaiting benchmark verification on H&amp;M (~105k) and arXiv (~2.1M).
+              </p>
+
+              <button type="button" class="btn-ghost" data-open-dossier="vector-db" data-cursor="OPEN">
+                <span>Open Research Dossier</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="plate-lab scrub-tilt-wrap">
+              <div class="instrument-panel spotlight-surface scrub-tilt">
+              <div class="lab-header">
+                <span class="mono" style="color: var(--ink-primary);">Metadata-Distribution Drift Simulator</span>
+                <button type="button" class="sim-play-btn" id="drift-play-btn" aria-pressed="false" data-cursor="PLAY">▶ Play Drift Loop</button>
+              </div>
+
+              <div class="sim-canvas-wrap">
+                <canvas id="drift-canvas" aria-label="Interactive 2D simulation showing fixed vector points where 20 percent matching records shift from uniform scatter to clustered distribution as metadata drift increases"></canvas>
+              </div>
+
+              <div class="sim-controls-row">
+                <div>
+                  <label for="drift-slider" class="slider-label mono">
+                    <span>Metadata Drift</span>
+                    <span id="drift-val">0%</span>
+                  </label>
+                  <input type="range" id="drift-slider" class="atlas-slider" min="0" max="100" step="1" value="0" data-cursor="DRAG" />
+                </div>
+                <div class="sim-readout">
+                  <div class="readout-cell">
+                    <span class="readout-k">Global Selectivity</span>
+                    <span class="readout-v is-telemetry" id="drift-sel-val">20.0% (locked)</span>
+                  </div>
+                  <div class="readout-cell">
+                    <span class="readout-k">Grid Cells Probed</span>
+                    <span class="readout-v is-signal" id="drift-cells-val">-- / 36</span>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 03 — THE BUILDS
+         ================================================================== -->
+    <section class="chapter" id="builds" data-chapter="03" aria-labelledby="builds-heading">
+      <div class="shell">
+        <header class="chapter-head reveal">
+          <div class="chapter-meta">
+            <span class="chapter-code mono">CH.03 // Independent Engineering</span>
+          </div>
+          <div class="chapter-title-wrap">
+            <h2 class="chapter-title" id="builds-heading">The <em class="atlas-em">Builds</em></h2>
+          </div>
+          <p class="chapter-summary">Applied software and ML projects built independently to test grounded reasoning and disciplined evaluation.</p>
+        </header>
+
+        <div class="builds-grid">
+          <!-- BUILD B-01 — NEURALDOC -->
+          <article class="build-folio build-neuraldoc reveal">
+            <div class="plate-kicker-row">
+              <span class="plate-index mono">BUILD B-01</span>
+              <span class="status-tag is-ok">RAG Assistant</span>
+            </div>
+            <h3 class="plate-title">NeuralDoc</h3>
+            <p class="plate-desc" style="margin-bottom: 0;">
+              A knowledge-grounded LLM assistant that pairs local Sentence-Transformers embeddings and ChromaDB storage with streaming Groq responses, multi-model comparison, PDF export, and an explicit <strong>Grounded / Not Grounded</strong> verdict.
+            </p>
+
+            <div class="instrument-panel spotlight-surface">
+              <div class="lab-header">
+                <span class="mono">Interactive 6-Stage RAG Pipeline</span>
+                <span class="mono lab-disclaimer">Click Stages to Inspect</span>
+              </div>
+
+              <div class="rag-steps" role="tablist" aria-label="NeuralDoc pipeline stages" id="rag-steps"></div>
+              <div class="rag-detail" id="rag-detail" role="tabpanel" aria-live="polite"></div>
+
+              <div class="verdict-bar">
+                <div class="verdict-toggle" role="group" aria-label="Illustrative verdict toggle">
+                  <button type="button" data-verdict="grounded" aria-pressed="true">Grounded</button>
+                  <button type="button" data-verdict="not-grounded" aria-pressed="false">Not Grounded</button>
+                </div>
+                <p class="verdict-output" id="verdict-output"></p>
+              </div>
+            </div>
+
+            <div class="tag-cloud" style="margin-bottom: 0;">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">LangChain</span>
+              <span class="tech-tag">ChromaDB</span>
+              <span class="tech-tag">Groq API</span>
+              <span class="tech-tag">Sentence-Transformers</span>
+              <span class="tech-tag">Streamlit</span>
+            </div>
+
+            <div>
+              <button type="button" class="btn-ghost" data-open-dossier="neuraldoc" data-cursor="OPEN">
+                <span>Open Build Dossier</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- BUILD B-02 — STROKE RISK PREDICTION -->
+          <article class="build-folio build-stroke reveal reveal-delay-1">
+            <div class="plate-kicker-row">
+              <span class="plate-index mono">BUILD B-02</span>
+              <span class="status-tag is-ok">Experimental ML</span>
+            </div>
+            <h3 class="plate-title">Stroke Risk Prediction</h3>
+            <p class="plate-desc" style="margin-bottom: 0;">
+              Structured tabular ML workflow comparing Logistic Regression and Random Forest models with GridSearchCV optimization, systematic preprocessing, and exploratory risk analysis.
+            </p>
+
+            <div class="gauge-monument spotlight-surface" data-tilt-card>
+              <div class="gauge-ring" aria-label="87 percent plus ROC-AUC circular gauge">
+                <svg viewBox="0 0 96 96" aria-hidden="true">
+                  <circle class="gauge-track" cx="48" cy="48" r="39"></circle>
+                  <circle class="gauge-arc" cx="48" cy="48" r="39"></circle>
+                </svg>
+                <span class="gauge-center" data-count-to="87" data-decimals="0" data-suffix="+">87+</span>
+              </div>
+              <span class="metric-sub">Verified <strong>ROC-AUC %</strong><br /><span class="mono" style="color:var(--ink-muted);">GridSearchCV · LogReg &amp; RF</span></span>
+            </div>
+
+            <ul class="mini-list">
+              <li>Missing-value &amp; outlier treatment prior to training</li>
+              <li>Exploratory data analysis (EDA) &amp; interpretability focus</li>
+              <li>Identified five significant risk indicators in the studied dataset</li>
+              <li>Experimental findings — explicitly separated from clinical conclusions</li>
+            </ul>
+
+            <div class="tag-cloud" style="margin-bottom: 0;">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Scikit-learn</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">Matplotlib</span>
+              <span class="tech-tag">Logistic Regression</span>
+              <span class="tech-tag">Random Forest</span>
+            </div>
+
+            <div>
+              <button type="button" class="btn-ghost" data-open-dossier="stroke-risk" data-cursor="OPEN">
+                <span>Open Build Dossier</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 04 — THE TECHNICAL ATLAS
+         ================================================================== -->
+    <section class="chapter" id="atlas" data-chapter="04" aria-labelledby="atlas-heading">
+      <div class="shell">
+        <header class="chapter-head reveal">
+          <div class="chapter-meta">
+            <span class="chapter-code mono">CH.04 // Ecosystem Map</span>
+          </div>
+          <div class="chapter-title-wrap">
+            <h2 class="chapter-title" id="atlas-heading">Technical <em class="atlas-em">Atlas</em></h2>
+          </div>
+          <p class="chapter-summary">Skills mapped directly to real projects and research — zero artificial percentage bars.</p>
+        </header>
+
+        <div class="atlas-layout reveal">
+          <div class="atlas-stage instrument-panel spotlight-surface scrub-tilt">
+            <div class="lab-header">
+              <span class="mono">Interactive Domain ↔ Project Graph</span>
+              <span class="mono lab-disclaimer">Select Any Node or Chip</span>
+            </div>
+
+            <div class="atlas-svg-wrap" id="atlas-svg-wrap">
+              <svg id="atlas-svg" viewBox="0 0 760 445" role="img" aria-label="Interactive network connecting technical domains to projects and internships"></svg>
+            </div>
+
+            <div class="atlas-chip-bar" id="atlas-chips" role="group" aria-label="Filter Technical Atlas nodes"></div>
+          </div>
+
+          <aside class="atlas-inspector instrument-panel spotlight-surface" id="atlas-inspector" aria-live="polite">
+            <!-- Populated dynamically by js/atlas.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 05 — THE JOURNEY
+         ================================================================== -->
+    <section class="chapter" id="journey" data-chapter="05" aria-labelledby="journey-heading">
+      <div class="shell">
+        <header class="chapter-head reveal">
+          <div class="chapter-meta">
+            <span class="chapter-code mono">CH.05 // Trajectory</span>
+          </div>
+          <div class="chapter-title-wrap">
+            <h2 class="chapter-title" id="journey-heading">The <em class="atlas-em">Journey</em></h2>
+          </div>
+          <p class="chapter-summary">Internships, open-source engineering, and academic foundations — with exact verified dates and statuses.</p>
+        </header>
+
+        <div class="journey-split">
+          <div class="journey-timeline-col reveal">
+            <div class="ledger" id="journey-ledger"></div>
+          </div>
+
+          <aside class="journey-edu-col reveal reveal-delay-1">
+            <div class="instrument-panel coord-card">
+              <span class="mono" style="color: var(--accent-signal);">Academic Foundation</span>
+              <div style="padding-bottom: 1rem; border-bottom: 1px dashed var(--rule-subtle);">
+                <div class="mono" style="color:var(--ink-muted); margin-bottom:0.35rem;">2024 — 2028 (exp. July 2028)</div>
+                <h3 style="font-size:1.55rem; margin-bottom:0.25rem;">Vellore Institute of Technology</h3>
+                <p style="color:var(--ink-secondary); font-size:0.92rem; margin-bottom:0.55rem;">
+                  B.Tech — Electrical &amp; Computer Science Engineering
+                </p>
+                <span class="status-tag is-telemetry">CGPA 9.15 / 10</span>
+              </div>
+
+              <div class="coord-row">
+                <span class="coord-k mono">Senior Secondary (XII)</span>
+                <span class="coord-v mono-plain"><strong>90%</strong></span>
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">Secondary (X)</span>
+                <span class="coord-v mono-plain"><strong>96%</strong></span>
+              </div>
+              <div class="coord-row">
+                <span class="coord-k mono">Open-Source Handle</span>
+                <span class="coord-v mono-plain">Ankur-20-dev-ops</span>
+              </div>
+
+              <p style="font-size:0.82rem; color:var(--ink-muted); margin-top:0.5rem;">
+                Additional certifications, hackathons, and verified PR statuses will be added as they are confirmed against live records.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 06 — TRANSMISSION
+         ================================================================== -->
+    <section class="chapter transmission" id="transmission" data-chapter="06" aria-labelledby="transmission-heading">
+      <div class="shell">
+        <header class="chapter-head reveal">
+          <div class="chapter-meta">
+            <span class="chapter-code mono">CH.06 // Contact</span>
+          </div>
+          <div class="chapter-title-wrap">
+            <h2 class="chapter-title" id="transmission-heading"><em class="atlas-em">Transmission</em></h2>
+          </div>
+          <p class="chapter-summary">Open to research discussions, AI/ML engineering collaborations, and thoughtful technical conversations.</p>
+        </header>
+
+        <div class="transmission-grid reveal">
+          <div class="transmission-hero">
+            <h3 class="transmission-title">
+              Let’s build,<br />
+              <em class="atlas-em">question,</em> &amp; measure.
+            </h3>
+            <p style="color:var(--ink-secondary); max-width:48ch;">
+              If something in this observatory sparked a question — whether flood routing, filtered vector search, grounded RAG, or open-source tooling — reach out directly via GitHub.
+            </p>
+          </div>
+
+          <div class="transmission-channels" id="transmission-channels"></div>
+        </div>
+
+        <footer class="colophon">
+          <span class="mono">© 2026 Ankur Kumar · Neural Observatory × Engineer’s Atlas</span>
+          <span class="mono">Vanilla HTML / CSS / JS · Fraunces · Instrument Sans · JetBrains Mono</span>
+          <span class="mono">Verified Snapshot · Dec 2026</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Dossier Overlay (#dossier/...) -->
+  <div class="dossier-backdrop" id="dossier-backdrop" role="dialog" aria-modal="true" aria-labelledby="dossier-title" aria-hidden="true">
+    <div class="dossier-sheet" id="dossier-sheet">
+      <div class="dossier-topbar">
+        <span class="mono" id="dossier-code" style="color:var(--accent-signal);">DOSSIER</span>
+        <button type="button" class="ctrl-pill magnetic" id="dossier-close" aria-label="Close dossier" data-cursor="CLOSE">
+          <span class="mono">Close</span>
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div class="dossier-content" id="dossier-content"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl/Cmd + K) -->
+  <div class="palette-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Observatory index command palette" aria-hidden="true">
+    <div class="palette-dialog">
+      <div class="palette-input-wrap">
+        <span class="mono" style="color:var(--accent-signal);">›</span>
+        <input type="text" class="palette-input" id="palette-input" placeholder="Jump to chapter, dossier, or theme..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="mono" id="palette-close" style="color:var(--ink-muted);">Esc</button>
+      </div>
+      <div class="palette-list" id="palette-list" role="listbox"></div>
+      <div class="palette-hint mono">
+        <span>↑↓ Navigate</span>
+        <span>↵ Select</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Island-Style Floating Progress Capsule (Desktop & Tablet) -->
+  <div class="dynamic-island" role="region" aria-label="Reading progress and quick index">
+    <div class="island-ring-wrap" aria-hidden="true">
+      <svg viewBox="0 0 26 26">
+        <circle class="island-ring-track" cx="13" cy="13" r="11"></circle>
+        <circle class="island-ring-fill" id="island-ring-fill" cx="13" cy="13" r="11"></circle>
+      </svg>
+      <span class="island-pct" id="island-pct">0</span>
+    </div>
+    <div class="island-text">
+      <span class="island-code mono" id="island-code">00</span>
+      <span class="island-label" id="island-label">The Entry</span>
+    </div>
+    <button type="button" class="island-action" id="island-index-btn" data-cursor="INDEX">Jump</button>
+  </div>
+
+  <!-- Copy / Action Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Desktop Context-Sensitive Reticle Cursor -->
+  <div class="reticle-cursor" id="reticle-cursor" aria-hidden="true">
+    <div class="reticle-ring" id="reticle-ring">
+      <span class="reticle-label" id="reticle-label"></span>
+    </div>
+    <div class="reticle-dot" id="reticle-dot"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
