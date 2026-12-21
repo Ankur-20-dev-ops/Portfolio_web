@@ -9,12 +9,12 @@ function updateThemeUI(theme) {
   const label = document.getElementById('theme-label');
   const btn = document.getElementById('theme-toggle');
   if (label) {
-    label.textContent = theme === 'dark' ? 'DARK · OBS' : 'LIGHT · ATL';
+    label.textContent = theme === 'dark' ? 'CRT · DARK' : 'PRINT · LIGHT';
   }
   if (btn) {
     btn.setAttribute(
       'aria-label',
-      theme === 'dark' ? 'Switch to light Archival Atlas theme' : 'Switch to dark Obsidian Observatory theme'
+      theme === 'dark' ? 'Switch to light VT-Print paper theme' : 'Switch to dark CRT phosphor theme'
     );
   }
 }

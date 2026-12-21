@@ -154,8 +154,9 @@ export function initScrollPhysics() {
   initGauges();
   initCardTilts();
 
+  manifestoWords.forEach((w) => w.classList.add('is-lit'));
+
   if (reduceMotion) {
-    manifestoWords.forEach((w) => w.classList.add('is-lit'));
     return;
   }
 
@@ -193,17 +194,7 @@ export function initScrollPhysics() {
       entry.style.setProperty('--hero-p', heroP.toFixed(4));
     }
 
-    // 3. Pinned Word-by-Word Manifesto reveal
-    if (manifestoTrack && manifestoWords.length) {
-      const rect = manifestoTrack.getBoundingClientRect();
-      const scrollable = Math.max(1, rect.height - vh);
-      const mp = clamp(-rect.top / scrollable);
-      manifestoTrack.style.setProperty('--manifesto-p', mp.toFixed(4));
-      const litCount = Math.floor(mp * (manifestoWords.length + 1.5));
-      for (let i = 0; i < manifestoWords.length; i++) {
-        manifestoWords[i].classList.toggle('is-lit', i < litCount);
-      }
-    }
+    // 3. Manifesto kept static at full opacity (no scroll-scrub reveal)
 
     // 4. 3D perspective flattening as interactive labs rise into view
     for (const panel of tiltPanels) {

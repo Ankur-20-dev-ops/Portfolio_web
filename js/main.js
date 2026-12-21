@@ -16,7 +16,7 @@ import {
   initCursorAndMagnetics,
 } from './interactions.js';
 import { initScrollPhysics } from './scroll.js';
-import { initGlassPhysics } from './glass.js';
+import { initTmux } from './tmux.js';
 
 function boot() {
   initTheme();
@@ -33,7 +33,7 @@ function boot() {
   initNavigation();
   initCursorAndMagnetics();
   initScrollPhysics();
-  initGlassPhysics();
+  initTmux();
 }
 
 if (document.readyState === 'loading') {

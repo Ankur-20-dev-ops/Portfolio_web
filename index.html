@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ankur Kumar — Experimental interactive portfolio, AI/ML research lab, and engineer's atlas. Exploring geospatial flood intelligence, adaptive vector search, and grounded LLM systems." />
-  <title>Ankur Kumar — Neural Observatory × Engineer's Atlas</title>
+  <title>ankur@vit-vellore: ~/atlas — tmux</title>
 
   <!-- Anti-flash theme initialization -->
   <script>
@@ -31,33 +31,15 @@
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/apple.css" />
-  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/tmux.css" />
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- Persistent subtle atmosphere layers (chromatic light field for optical glass refraction) -->
-  <div class="atmosphere-orbs" aria-hidden="true">
-    <div class="orb-layer" id="orb-layer">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="orb orb-4"></div>
-    </div>
-  </div>
+  <!-- Retro CRT atmosphere layers -->
   <div class="atmosphere-grid" aria-hidden="true"></div>
   <div class="atmosphere-grain" aria-hidden="true"></div>
-
-  <!-- Hidden SVG optical lens refraction filter (Chromium-gated in js/glass.js) -->
-  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
-    <defs>
-      <filter id="liquid-glass-lens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="noise" />
-        <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="7" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
+  <div class="crt-scanlines" aria-hidden="true"></div>
 
   <!-- Top scroll progress hairline -->
   <div class="scroll-hairline" aria-hidden="true">
@@ -101,7 +83,11 @@
 
       <div class="shell entry-inner">
         <div class="entry-telemetry-top hero-stagger-1">
-          <span class="mono">OBS-01 · Neural Observatory × Engineer’s Atlas</span>
+          <span class="tmux-prompt-line">
+            <span>ankur@vit-vellore:~/atlas$</span>
+            <span class="prompt-cmd">whoami --interactive</span>
+            <span class="tmux-cursor-block" aria-hidden="true"></span>
+          </span>
           <span class="mono" id="live-clock">IST --:--:--</span>
         </div>
 
@@ -232,12 +218,12 @@
           <div class="bento-card spotlight-surface" data-tilt-card>
             <div class="bento-k mono">VIT Vellore</div>
             <div class="bento-v is-signal" data-count-to="9.15" data-decimals="2">9.15</div>
-            <p class="bento-sub">B.Tech ECE &amp; CS CGPA (out of 10) · exp. Jul 2028</p>
+            <p class="bento-sub">B.Tech ECS, CGPA (out of 10) · exp. Jul 2028</p>
           </div>
           <div class="bento-card spotlight-surface" data-tilt-card>
-            <div class="bento-k mono">Stroke Risk ML</div>
-            <div class="bento-v is-telemetry" data-count-to="87" data-decimals="0" data-suffix="%+">87%+</div>
-            <p class="bento-sub">Verified experimental ROC-AUC (non-clinical study)</p>
+            <div class="bento-k mono">Flood Intel · R-01</div>
+            <div class="bento-v is-telemetry">Apr ’27</div>
+            <p class="bento-sub">Multi-sensor SAR/optical flood routing prototype · Phase 1 (independent)</p>
           </div>
           <div class="bento-card spotlight-surface" data-tilt-card>
             <div class="bento-k mono">Next Program</div>
@@ -694,21 +680,20 @@
     </div>
   </div>
 
-  <!-- Dynamic Island-Style Floating Progress Capsule (Desktop & Tablet) -->
-  <div class="dynamic-island" role="region" aria-label="Reading progress and quick index">
-    <div class="island-ring-wrap" aria-hidden="true">
-      <svg viewBox="0 0 26 26">
-        <circle class="island-ring-track" cx="13" cy="13" r="11"></circle>
-        <circle class="island-ring-fill" id="island-ring-fill" cx="13" cy="13" r="11"></circle>
-      </svg>
-      <span class="island-pct" id="island-pct">0</span>
+  <!-- Authentic Pinned Bottom tmux Status Bar -->
+  <nav class="tmux-statusbar" aria-label="tmux window switcher">
+    <div class="tmux-left">
+      <span class="tmux-session">[0] atlas</span>
+      <span class="tmux-prefix" id="tmux-prefix">^B</span>
     </div>
-    <div class="island-text">
-      <span class="island-code mono" id="island-code">00</span>
-      <span class="island-label" id="island-label">The Entry</span>
+    <div class="tmux-windows" id="tmux-windows"></div>
+    <div class="tmux-right">
+      <span class="tmux-right-seg tmux-hide-sm">^B 0-6 · ^B t</span>
+      <span class="tmux-right-seg" id="tmux-pct">0%</span>
+      <span class="tmux-right-seg is-accent" id="tmux-cgpa">CGPA --</span>
+      <span class="tmux-right-seg" id="tmux-clock">--:-- IST</span>
     </div>
-    <button type="button" class="island-action" id="island-index-btn" data-cursor="INDEX">Jump</button>
-  </div>
+  </nav>
 
   <!-- Copy / Action Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
